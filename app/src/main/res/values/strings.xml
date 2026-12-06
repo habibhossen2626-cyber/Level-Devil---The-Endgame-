@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">TrapCraft</string>
+    <string name="action_play">PLAY</string>
+    <string name="action_levels">LEVELS</string>
+    <string name="action_shop">SHOP</string>
+    <string name="action_settings">SETTINGS</string>
+    <string name="action_customize">CUSTOMIZE</string>
+    <string name="action_developer_mode">Developer Mode</string>
+    <string name="action_back">Back</string>
+    <string name="action_retry">RETRY</string>
+    <string name="action_next_level">NEXT LEVEL</string>
+    <string name="action_resume">RESUME</string>
+    <string name="action_restart">RESTART</string>
+    <string name="action_main_menu">MAIN MENU</string>
+    <string name="cd_player_preview">Character preview</string>
+    <string name="cd_exit_door">Exit door</string>
+    <string name="cd_developer_lock">Open Developer Mode</string>
+    <string name="cd_pause_game">Pause game</string>
+    <string name="cd_restart_level">Restart level</string>
+    <string name="cd_move_left">Move left</string>
+    <string name="cd_move_right">Move right</string>
+    <string name="cd_jump">Jump</string>
+</resources>

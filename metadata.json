@@ -1,0 +1,6 @@
+{
+  "name": "TrapCraft",
+  "description": "Customizable 2D minimalist trap platformer with 20 playable levels, in-game level/UI/asset/physics/control editors, virtual and real-money shop, and protected Developer Mode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
