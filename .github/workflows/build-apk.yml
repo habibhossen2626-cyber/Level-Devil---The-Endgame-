@@ -1,0 +1,58 @@
+name: Build Debug APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # debug.keystore is in .gitignore, but build.gradle.kts needs it for debug signing.
+      # Generate a throwaway debug key (same values the project expects).
+      - name: Create debug keystore
+        run: |
+          keytool -genkeypair -v -keystore debug.keystore \
+            -storepass android -keypass android -alias androiddebugkey \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      # Developer Mode stays locked unless a PIN is provided at build time.
+      # Add a repository secret named TRAPCRAFT_OWNER_PIN (4-8 digits) in
+      # GitHub: Settings > Secrets and variables > Actions. It is hashed at build time.
+      - name: Build debug APK
+        env:
+          TRAPCRAFT_OWNER_PIN: ${{ secrets.TRAPCRAFT_OWNER_PIN }}
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Upload APK
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trapcraft-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload build reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-reports
+          path: |
+            app/build/reports
+            build/reports
